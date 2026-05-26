@@ -1,0 +1,1655 @@
+/* ==========================================================================
+   Design System & Variable Declarations
+   ========================================================================== */
+:root {
+  /* Color Palette - HSL Tailored for Taffy Theme */
+  --primary-hue: 335; /* Sweet Pink */
+  --accent-hue: 265;  /* Sweet Violet */
+  --peach-hue: 15;    /* Peach Pastel */
+  
+  --primary-color: hsl(var(--primary-hue), 100%, 70%);
+  --primary-light: hsl(var(--primary-hue), 100%, 94%);
+  --primary-hover: hsl(var(--primary-hue), 100%, 63%);
+  --primary-glow: hsla(var(--primary-hue), 100%, 70%, 0.4);
+  
+  --accent-color: hsl(var(--accent-hue), 100%, 75%);
+  --accent-light: hsl(var(--accent-hue), 100%, 94%);
+  --accent-glow: hsla(var(--accent-hue), 100%, 75%, 0.4);
+  
+  --peach-color: hsl(var(--peach-hue), 100%, 78%);
+  
+  /* Neutral Colors */
+  --bg-dark: #0f0718;
+  --text-dark: #1f122b;
+  --text-light: #ffffff;
+  --text-muted: #8d7b9c;
+  
+  /* Glassmorphism Specs */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-dark: rgba(15, 7, 24, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-border-dark: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(255, 102, 163, 0.08);
+  --glass-shadow-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.47);
+  
+  /* Typography */
+  --font-title: 'ZCOOL KuaiLe', 'Outfit', 'Inter', sans-serif;
+  --font-body: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* UI Roundness */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-round: 50%;
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Universal Resets & Base Styles
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #ffd8ec;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
+}
+
+/* ==========================================================================
+   Background Dynamics
+   ========================================================================== */
+.dynamic-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd6e7 0%, #fad0c4 99%, #ffd1ff 100%);
+  transition: background var(--transition-slow);
+}
+
+/* Background Glowing Circles */
+.bg-circle {
+  position: absolute;
+  border-radius: var(--radius-round);
+  filter: blur(80px);
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  animation: moveCircle 25s infinite alternate ease-in-out;
+}
+
+.bg-circle-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--primary-color);
+  top: -10%;
+  left: -10%;
+}
+
+.bg-circle-2 {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-color);
+  bottom: -20%;
+  right: -10%;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+.bg-circle-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--peach-color);
+  top: 40%;
+  left: 50%;
+  animation-duration: 20s;
+  animation-delay: -10s;
+}
+
+/* ==========================================================================
+   Glassmorphism Card & Utilities
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  padding: 24px;
+  transition: background var(--transition-normal), border var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+body.dark-mode .glass-card {
+  background: var(--glass-bg-dark);
+  border: 1px solid var(--glass-border-dark);
+  box-shadow: var(--glass-shadow-dark);
+}
+
+.glass-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(255, 102, 163, 0.15);
+  transform: translateY(-2px);
+}
+
+body.dark-mode .glass-card:hover {
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Color Classes */
+.text-pink { color: var(--primary-color); }
+.text-cyan { color: hsl(190, 100%, 45%); }
+.text-yellow { color: hsl(45, 100%, 50%); }
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #ff85b3 100%);
+  color: white;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-hover) 0%, #ff6699 100%);
+  box-shadow: 0 6px 20px var(--primary-glow);
+  transform: scale(1.03);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #a482ff 100%);
+  color: white;
+}
+.btn-secondary:hover {
+  box-shadow: 0 6px 20px var(--accent-glow);
+  transform: scale(1.03);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--peach-color) 0%, #ffa385 100%);
+  color: white;
+}
+.btn-accent:hover {
+  box-shadow: 0 6px 20px rgba(255, 179, 153, 0.4);
+  transform: scale(1.03);
+}
+
+.btn-info {
+  background: linear-gradient(135deg, #7ad3ff 0%, #47beff 100%);
+  color: white;
+}
+.btn-info:hover {
+  box-shadow: 0 6px 20px rgba(71, 190, 255, 0.4);
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Layout Containers
+   ========================================================================== */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.panel-left, .panel-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Titles */
+.panel-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark);
+}
+
+body.dark-mode .panel-title {
+  color: var(--primary-color);
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.title-icon {
+  color: var(--primary-color);
+  animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   Header & Brand Section
+   ========================================================================== */
+.app-header h1 {
+  font-family: var(--font-title);
+  font-size: 2.1rem;
+  background: linear-gradient(45deg, #ff4081, #9c27b0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 4px;
+}
+
+body.dark-mode .app-header h1 {
+  background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  animation: rotateGlow 6s infinite linear;
+}
+
+/* ==========================================================================
+   Stats & Affection Section
+   ========================================================================== */
+.status-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.affection-badge, .click-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all var(--transition-fast);
+}
+
+.click-badge {
+  cursor: pointer;
+}
+
+.click-badge:hover {
+  background: rgba(255, 102, 163, 0.08);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+body.dark-mode .affection-badge, body.dark-mode .click-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.badge-icon-click {
+  background: linear-gradient(135deg, #26c6da 0%, #00acc1 100%) !important;
+  box-shadow: 0 4px 10px rgba(38, 198, 218, 0.3) !important;
+}
+
+.badge-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 10px rgba(255, 179, 0, 0.3);
+}
+
+.badge-title {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  color: var(--text-dark);
+}
+
+body.dark-mode .badge-title {
+  color: white;
+}
+
+.badge-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stat-group {
+  margin-bottom: 18px;
+}
+
+.stat-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+body.dark-mode .stat-label {
+  color: #d1c8d8;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+body.dark-mode .progress-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.fill-affection {
+  background: linear-gradient(90deg, #ff66a3, #ff4081);
+}
+
+.fill-satiety {
+  background: linear-gradient(90deg, #ffa726, #ffb74d);
+}
+
+.fill-energy {
+  background: linear-gradient(90deg, #26c6da, #4dd0e1);
+}
+
+.care-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* ==========================================================================
+   Vinyl Music Player Section
+   ========================================================================== */
+.music-player-core {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Spinning Vinyl */
+.vinyl-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.vinyl-disc {
+  width: 140px;
+  height: 140px;
+  background: #111111;
+  border-radius: var(--radius-round);
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  transition: transform var(--transition-slow);
+}
+
+.vinyl-disc.playing {
+  animation: spin 6s linear infinite;
+}
+
+.vinyl-grooves {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-round);
+  background: repeating-radial-gradient(
+    circle,
+    #111111 0px,
+    #111111 2px,
+    #222222 3px,
+    #111111 4px
+  );
+  opacity: 0.45;
+}
+
+.vinyl-label {
+  width: 50px;
+  height: 50px;
+  background: #ffffff;
+  border-radius: var(--radius-round);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid #000;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.vinyl-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Vinyl Tonearm */
+.tonearm {
+  position: absolute;
+  top: -15px;
+  right: 5px;
+  width: 60px;
+  height: 90px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 90"><path d="M50 10l-35 45c-2 2-2 5 0 7l5 5" stroke="%23cccccc" stroke-width="4" fill="none"/><circle cx="50" cy="10" r="8" fill="%23888888"/><rect x="10" y="65" width="10" height="15" fill="%23ff66a3" rx="2"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform-origin: 50px 10px;
+  transform: rotate(-30deg);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 5;
+}
+
+.tonearm.playing {
+  transform: rotate(3deg);
+}
+
+/* Info and Lyrics Block */
+.music-info-lyrics {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0; /* Ensures overflow text ellipsis works */
+}
+
+.song-title {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.dark-mode .song-title {
+  color: white;
+}
+
+.song-artist {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.lyrics-container {
+  height: 70px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode .lyrics-container {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.lyrics-wrapper {
+  transition: transform 0.3s ease-out;
+  text-align: center;
+}
+
+.lyric-line {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.5;
+  transition: all 0.25s ease-out;
+}
+
+.lyric-line.active {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Player Seeker */
+.player-seeker-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.time-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  width: 30px;
+}
+
+.seeker-bar {
+  flex-grow: 1;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+body.dark-mode .seeker-bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.seeker-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-color);
+  border-radius: 3px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.seeker-handle {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border: 2px solid var(--primary-color);
+  border-radius: 50%;
+  position: absolute;
+  top: -3px;
+  left: 0%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: none;
+  cursor: pointer;
+}
+
+.seeker-bar:hover .seeker-handle {
+  display: block;
+}
+
+/* Playback Control Panel */
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.play-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transition: all var(--transition-fast);
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.ctrl-btn:hover, .ctrl-btn.active {
+  color: var(--primary-color);
+  background: rgba(255, 102, 163, 0.1);
+}
+
+.volume-slider-container {
+  display: flex;
+  align-items: center;
+  width: 80px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+body.dark-mode .volume-slider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Video Showcase Section
+   ========================================================================== */
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.video-card {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  transition: all var(--transition-normal);
+}
+
+body.dark-mode .video-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 102, 163, 0.1);
+  border-color: var(--primary-color);
+}
+
+.video-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.video-card:hover .video-thumbnail img {
+  transform: scale(1.08);
+}
+
+.play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.play-overlay i {
+  color: white;
+  font-size: 2.25rem;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+  transition: transform var(--transition-fast);
+}
+
+.video-card:hover .play-overlay {
+  opacity: 1;
+  background: rgba(255, 102, 163, 0.2);
+}
+
+.video-card:hover .play-overlay i {
+  transform: scale(1.15);
+  color: var(--primary-color);
+}
+
+.video-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.75);
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.video-info {
+  padding: 12px;
+}
+
+.video-info h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+body.dark-mode .video-info h3 {
+  color: white;
+}
+
+.video-info p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Taffy Wardrobe (Dress-Up) Section
+   ========================================================================== */
+.wardrobe-panel p {
+  margin-bottom: 12px;
+}
+
+.wardrobe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.wardrobe-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+body.dark-mode .wardrobe-item {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wardrobe-item img {
+  width: 55px;
+  height: 55px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform var(--transition-fast);
+}
+
+.wardrobe-item span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.wardrobe-item:hover {
+  background: rgba(255, 102, 163, 0.08);
+  border-color: rgba(255, 102, 163, 0.3);
+}
+
+.wardrobe-item:hover img {
+  transform: scale(1.08);
+}
+
+.wardrobe-item.active {
+  background: rgba(255, 102, 163, 0.15);
+  border-color: var(--primary-color);
+}
+
+.wardrobe-item.active span {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Personalized Settings Section
+   ========================================================================== */
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.dark-mode .control-group label {
+  color: #d1c8d8;
+}
+
+.setting-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+body.dark-mode .setting-slider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.setting-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.setting-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Custom Sleek Toggles */
+.toggles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.dark-mode .toggle-label {
+  color: #d1c8d8;
+}
+
+.toggle-label input {
+  display: none;
+}
+
+.toggle-custom {
+  width: 32px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 9px;
+  position: relative;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+body.dark-mode .toggle-custom {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toggle-custom::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform var(--transition-fast);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.toggle-label input:checked + .toggle-custom {
+  background: var(--primary-color);
+}
+
+.toggle-label input:checked + .toggle-custom::before {
+  transform: translateX(14px);
+}
+
+/* Dynamic Themes Panel */
+.theme-select-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 102, 163, 0.2);
+}
+
+.theme-label-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.theme-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform var(--transition-fast);
+}
+
+.theme-btn:hover {
+  transform: scale(1.2);
+}
+
+.theme-btn.active {
+  transform: scale(1.25);
+  border-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   Draggable Floating Desktop Pet Sprite
+   ========================================================================== */
+.taffy-pet-wrapper {
+  position: fixed;
+  bottom: 80px;
+  right: 80px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.taffy-pet-wrapper:active {
+  cursor: grabbing;
+}
+
+/* Speech Dialog Bubble */
+.taffy-bubble {
+  position: absolute;
+  bottom: 105%;
+  background: white;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  max-width: 220px;
+  box-shadow: 0 8px 25px rgba(255, 102, 163, 0.15);
+  opacity: 0;
+  transform: scale(0.8) translateY(10px);
+  transform-origin: bottom center;
+  pointer-events: none;
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+  z-index: 102;
+}
+
+.taffy-bubble.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.bubble-text {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.bubble-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--primary-color);
+}
+
+.bubble-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: -7px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid white;
+}
+
+/* Pet Core Sprite Graphic */
+.taffy-sprite-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  transition: transform var(--transition-fast);
+}
+
+.taffy-sprite-container.floating {
+  animation: petFloat 4s infinite ease-in-out;
+}
+
+.taffy-sprite {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+  border: 4px solid var(--primary-color);
+  background: white;
+  box-shadow: 0 10px 30px rgba(255, 102, 163, 0.25);
+  pointer-events: none;
+}
+
+/* Interactive Animations triggers */
+.taffy-sprite.bounce {
+  animation: petBounce 0.4s ease-out;
+}
+
+.taffy-sprite.spin {
+  animation: petSpin 0.6s ease-in-out;
+}
+
+/* Hearts Eruption Particle Emitter */
+.sparkles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart-particle {
+  position: absolute;
+  color: var(--primary-color);
+  font-size: 1.25rem;
+  pointer-events: none;
+  animation: particleRise 0.8s ease-out forwards;
+}
+
+/* ==========================================================================
+   Video Theater Lightbox System
+   ========================================================================== */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 5, 20, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-slow);
+  padding: 40px;
+}
+
+.lightbox-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-content {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 0; /* Cover full edge to edge cleanly */
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transform: scale(0.9);
+  transition: transform var(--transition-slow);
+}
+
+body.dark-mode .lightbox-content {
+  background: rgba(15, 7, 24, 0.45);
+}
+
+.lightbox-overlay.show .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 10010;
+}
+
+body.dark-mode .lightbox-close {
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lightbox-close:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* Lightbox Theater Grid Elements */
+.theater-main {
+  display: flex;
+  aspect-ratio: 1.8 / 1;
+}
+
+.video-player-wrapper {
+  flex-grow: 1.8;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.theater-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.theater-sidebar {
+  flex-grow: 1;
+  width: 320px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode .theater-sidebar {
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.theater-sidebar h2 {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+body.dark-mode .theater-sidebar h2 {
+  color: white;
+}
+
+.theater-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.tag-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  background: rgba(255, 102, 163, 0.12);
+  color: var(--primary-color);
+  border-radius: 4px;
+}
+
+#theater-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.theater-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Bullet Danmaku Panel Box */
+.theater-interactive-chat {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+body.dark-mode .theater-interactive-chat {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.chat-header {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-list {
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.chat-item {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+body.dark-mode .chat-item {
+  color: #e5def0;
+}
+
+.chat-user {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* ==========================================================================
+   CSS Animations Library
+   ========================================================================== */
+
+/* Vinyl Record Spin */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Slow Hover Float */
+@keyframes petFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Bounce Trigger Feedback */
+@keyframes petBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(0.85, 1.2); }
+  60% { transform: scale(1.15, 0.85); }
+  85% { transform: scale(0.95, 1.05); }
+}
+
+/* Spin Trigger Feedback */
+@keyframes petSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Heart Particle Rise */
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-80px) translateX(var(--drift-x, 15px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Floating clickPop texts */
+.click-pop-text {
+  position: absolute;
+  color: var(--primary-color);
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 10000;
+  animation: clickPop 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  text-shadow: 0 2px 8px rgba(255, 102, 163, 0.4);
+}
+
+/* ==========================================================================
+   Space Visitor Statistics Panel
+   ========================================================================== */
+.stats-counter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+  margin-top: 10px;
+}
+
+.stat-counter-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all var(--transition-fast);
+}
+
+body.dark-mode .stat-counter-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-counter-item:hover {
+  transform: translateX(6px);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(255, 102, 163, 0.08);
+}
+
+.counter-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.icon-pv {
+  background: linear-gradient(135deg, #ff85b3 0%, #ff4081 100%);
+  box-shadow: 0 4px 10px rgba(255, 64, 129, 0.2);
+}
+
+.icon-uv {
+  background: linear-gradient(135deg, #a482ff 0%, #7c4dff 100%);
+  box-shadow: 0 4px 10px rgba(124, 77, 255, 0.2);
+}
+
+.icon-local {
+  background: linear-gradient(135deg, #7ad3ff 0%, #00b0ff 100%);
+  box-shadow: 0 4px 10px rgba(0, 176, 255, 0.2);
+}
+
+.counter-num {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+body.dark-mode .counter-num {
+  color: white;
+}
+
+.counter-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.deploy-tip {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  background: rgba(255, 102, 163, 0.06);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--primary-color);
+  margin-top: 10px;
+}
+
+body.dark-mode .deploy-tip {
+  background: rgba(255, 102, 163, 0.02);
+  color: #cbbad4;
+}
+
+@keyframes clickPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -100px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* Rotating Logos */
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+    filter: drop-shadow(0 0 2px var(--primary-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px var(--primary-glow));
+  }
+  100% {
+    transform: rotate(360deg);
+    filter: drop-shadow(0 0 2px var(--primary-glow));
+  }
+}
+
+/* Pulse Icons */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  35% { transform: scale(1.05); }
+  45% { transform: scale(1.15); }
+}
+
+/* Shifting Background Gradients */
+@keyframes moveCircle {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(80px, 40px) rotate(180deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Responsive Adaptability (Media Queries)
+   ========================================================================== */
+
+/* Medium Devices (Tablets, Small Laptops) */
+@media (max-width: 1024px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    padding: 20px 10px;
+    gap: 20px;
+  }
+  
+  .panel-left, .panel-right {
+    gap: 20px;
+  }
+  
+  .lightbox-content {
+    max-width: 90%;
+  }
+  
+  .theater-main {
+    flex-direction: column;
+    aspect-ratio: auto;
+  }
+  
+  .theater-sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .video-player-wrapper {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Small Devices (Mobile Phones) */
+@media (max-width: 500px) {
+  .care-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  
+  .wardrobe-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .toggles-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .music-player-core {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .taffy-pet-wrapper {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .panel-title {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>永雏塔菲的甜蜜空间 | Yongchu Taffy Desktop Pet</title>
+  
+  <!-- SEO Tags -->
+  <meta name="description" content="一个基于 HTML5/CSS3/JS 的永雏塔菲桌面宠物互动网页。支持拖拽交互、亲密度养成、炫酷音乐播放器与视频剧场。">
+  <meta name="keywords" content="永雏塔菲, Taffy, 桌宠, VTuber, 音乐播放器, 视频剧场, 互动养成">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+KuaiLe&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Site visitor tracking (Busuanzi) -->
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Dynamic Gradients -->
+  <div class="dynamic-bg" id="dynamic-bg">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <!-- Main Grid Layout -->
+  <main class="app-container">
+    
+    <!-- Left Panel: Interactive Dashboard -->
+    <section class="panel-left">
+      <!-- App Header -->
+      <header class="app-header glass-card">
+        <div class="header-logo">
+          <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+          <div>
+            <h1>永雏塔菲的甜蜜空间</h1>
+            <p>Taffy's Sweet Interactive Space</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats & Status Panel -->
+      <article class="glass-card status-panel" id="status-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-heart-pulse title-icon"></i> 塔菲的互动养成</h2>
+        
+        <div class="badge-row">
+          <div class="affection-badge">
+            <div class="badge-icon"><i class="fa-solid fa-crown"></i></div>
+            <div>
+              <div class="badge-title" id="affection-rank">萌新雏友</div>
+              <div class="badge-desc">亲密度: <span id="affection-count">0</span></div>
+            </div>
+          </div>
+          
+          <div class="click-badge" id="click-badge-stat">
+            <div class="badge-icon badge-icon-click"><i class="fa-solid fa-hand-pointer"></i></div>
+            <div>
+              <div class="badge-title"><span id="click-count">0</span> 次</div>
+              <div class="badge-desc">累计点击量</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-group">
+          <div class="stat-label">
+            <span><i class="fa-solid fa-heart text-pink"></i> 亲密度 (Affection)</span>
+            <span class="stat-value" id="affection-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-affection" id="affection-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="stat-group">
+          <div class="stat-label">
+            <span><i class="fa-solid fa-hamburger text-yellow"></i> 饱食度 (Satiety)</span>
+            <span class="stat-value" id="satiety-value">80%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-satiety" id="satiety-bar" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="stat-group">
+          <div class="stat-label">
+            <span><i class="fa-solid fa-bolt text-cyan"></i> 活力值 (Energy)</span>
+            <span class="stat-value" id="energy-value">90%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill fill-energy" id="energy-bar" style="width: 90%;"></div>
+          </div>
+        </div>
+
+        <!-- Care Action Buttons -->
+        <div class="care-actions">
+          <button class="btn btn-primary" id="btn-feed" title="喂食饼干"><i class="fa-solid fa-cookie"></i> 喂食</button>
+          <button class="btn btn-secondary" id="btn-pet" title="摸摸头"><i class="fa-solid fa-face-smile-wink"></i> 抚摸</button>
+          <button class="btn btn-accent" id="btn-play" title="陪塔菲玩"><i class="fa-solid fa-gamepad"></i> 玩耍</button>
+          <button class="btn btn-info" id="btn-chat" title="和塔菲聊天"><i class="fa-solid fa-comments"></i> 互动</button>
+        </div>
+      </article>
+
+      <!-- Music Player Panel -->
+      <article class="glass-card music-panel" id="music-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-music title-icon"></i> 塔菲点歌台</h2>
+        
+        <div class="music-player-core">
+          <!-- Spinning Vinyl Disk -->
+          <div class="vinyl-container">
+            <div class="vinyl-disc" id="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label" id="vinyl-label">
+                <!-- Using one of the small jpgs for the disk label -->
+                <img src="微信图片_20260526153815_1208_24.jpg" alt="Taffy Disc Cover" id="vinyl-cover-img">
+              </div>
+            </div>
+            <div class="tonearm" id="tonearm"></div>
+          </div>
+
+          <!-- Song Details & Lyrics -->
+          <div class="music-info-lyrics">
+            <div class="song-details">
+              <h3 class="song-title">关注塔菲喵 (Follow Taffy Meow)</h3>
+              <p class="song-artist">DJ小小智 / 永雏塔菲</p>
+            </div>
+            
+            <!-- Synchronized Lyrics Board -->
+            <div class="lyrics-container" id="lyrics-container">
+              <div class="lyrics-wrapper" id="lyrics-wrapper">
+                <p class="lyric-line active" data-time="0">塔菲桌宠载入完毕！点击播放听歌喵~</p>
+                <!-- Generated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTML5 Audio Element -->
+        <audio id="bg-audio" src="music.mp3" loop></audio>
+
+        <!-- Player Seek Controls -->
+        <div class="player-seeker-container">
+          <span class="time-label" id="time-current">0:00</span>
+          <div class="seeker-bar" id="seeker-bar">
+            <div class="seeker-progress" id="seeker-progress"></div>
+            <div class="seeker-handle" id="seeker-handle"></div>
+          </div>
+          <span class="time-label" id="time-total">0:00</span>
+        </div>
+
+        <!-- Core Playback Controls -->
+        <div class="player-controls">
+          <button class="ctrl-btn" id="btn-mute" title="静音/静音"><i class="fa-solid fa-volume-high"></i></button>
+          <div class="volume-slider-container">
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5" class="volume-slider">
+          </div>
+          
+          <button class="play-btn" id="btn-play-music" title="播放/暂停"><i class="fa-solid fa-play"></i></button>
+          
+          <button class="ctrl-btn" id="btn-loop" title="单曲循环"><i class="fa-solid fa-repeat active"></i></button>
+          <button class="ctrl-btn" id="btn-visuals" title="显示动效"><i class="fa-solid fa-circle-nodes"></i></button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Panel: Showcases and Outfits -->
+    <section class="panel-right">
+      
+      <!-- Video Showcase Grid -->
+      <article class="glass-card video-showcase-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-film title-icon"></i> 塔菲喵放映室 (Showcase)</h2>
+        
+        <div class="video-grid">
+          <!-- Video Card 1 -->
+          <div class="video-card" data-video="ba64692d2c54b977e89de5d0a39d5c6f.mp4" data-title="萌萌塔菲秀" data-desc="永雏塔菲的可爱名场面集锦，超绝可爱暴击！">
+            <div class="video-thumbnail">
+              <img src="微信图片_20260526153817_1211_24.jpg" alt="Video 1 Thumbnail">
+              <div class="play-overlay"><i class="fa-solid fa-circle-play"></i></div>
+              <span class="video-duration">名场面</span>
+            </div>
+            <div class="video-info">
+              <h3>萌萌塔菲秀</h3>
+              <p>超级无敌可爱的名场面展示</p>
+            </div>
+          </div>
+
+          <!-- Video Card 2 -->
+          <div class="video-card" data-video="2df3b27b3a106899aea7992f462ef24d.mp4" data-title="超级电眼宅舞" data-desc="塔菲心动宅舞放送，感受电眼的魔力吧！">
+            <div class="video-thumbnail">
+              <img src="微信图片_20260526153818_1212_24.jpg" alt="Video 2 Thumbnail">
+              <div class="play-overlay"><i class="fa-solid fa-circle-play"></i></div>
+              <span class="video-duration">宅舞</span>
+            </div>
+            <div class="video-info">
+              <h3>超级电眼宅舞</h3>
+              <p>宅舞秀与心动眼波放送</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Taffy Wardrobe & Expression Selection -->
+      <article class="glass-card wardrobe-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-shirt title-icon"></i> 塔菲的衣柜与表情</h2>
+        <p class="section-subtitle">点击更换桌宠的表情或造型喵：</p>
+        
+        <div class="wardrobe-grid">
+          <div class="wardrobe-item active" data-img="微信图片_20260526153813_1206_24.jpg" data-name="可爱塔菲" data-desc="常规状态下超级无敌可爱的常规塔菲。">
+            <img src="微信图片_20260526153813_1206_24.jpg" alt="Cute Taffy">
+            <span>可爱塔菲</span>
+          </div>
+          <div class="wardrobe-item" data-img="微信图片_20260526153814_1207_24.jpg" data-name="傲娇塔菲" data-desc="有些许嫌弃与傲娇的塔菲，生起气来也很萌。">
+            <img src="微信图片_20260526153814_1207_24.jpg" alt="Tsundere Taffy">
+            <span>傲娇表情</span>
+          </div>
+          <div class="wardrobe-item" data-img="微信图片_20260526153815_1208_24.jpg" data-name="憨笑塔菲" data-desc="露出灿烂憨笑的塔菲，看着她心都要化了。">
+            <img src="微信图片_20260526153815_1208_24.jpg" alt="Smile Taffy">
+            <span>憨笑表情</span>
+          </div>
+          <div class="wardrobe-item" data-img="微信图片_20260526153816_1209_24.jpg" data-name="害羞塔菲" data-desc="红着脸害羞的塔菲，太害羞的话就会说胡话。">
+            <img src="微信图片_20260526153816_1209_24.jpg" alt="Shy Taffy">
+            <span>害羞表情</span>
+          </div>
+          <div class="wardrobe-item" data-img="微信图片_20260526153816_1210_24.jpg" data-name="得意塔菲" data-desc="露出得意斜眼笑的塔菲，好像做了什么了不得的事。">
+            <img src="微信图片_20260526153816_1210_24.jpg" alt="Smug Taffy">
+            <span>得意表情</span>
+          </div>
+          <div class="wardrobe-item" data-img="微信图片_20260526153817_1211_24.jpg" data-name="女仆塔菲" data-desc="换上优雅可爱的女仆装的塔菲，主人好喵！">
+            <img src="微信图片_20260526153817_1211_24.jpg" alt="Maid Taffy">
+            <span>女仆装扮</span>
+          </div>
+          <div class="wardrobe-item" data-img="微信图片_20260526153818_1212_24.jpg" data-name="甜美偶像" data-desc="超级甜美的闪耀舞台偶像塔菲，全场焦点！">
+            <img src="微信图片_20260526153818_1212_24.jpg" alt="Bunny Taffy">
+            <span>甜美偶像</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Advanced Settings Panel -->
+      <article class="glass-card settings-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-sliders title-icon"></i> 个性化设置</h2>
+        
+        <div class="control-group">
+          <label for="pet-size"><i class="fa-solid fa-up-down-left-right"></i> 宠物大小: <span id="size-indicator">100%</span></label>
+          <input type="range" id="pet-size" min="50" max="250" value="100" class="setting-slider">
+        </div>
+
+        <div class="control-group">
+          <label for="pet-opacity"><i class="fa-solid fa-eye-slash"></i> 宠物透明度: <span id="opacity-indicator">100%</span></label>
+          <input type="range" id="pet-opacity" min="30" max="100" value="100" class="setting-slider">
+        </div>
+
+        <div class="toggles-grid">
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-drag" checked>
+            <span class="toggle-custom"></span>
+            <span>允许鼠标拖拽</span>
+          </label>
+          
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-bubble" checked>
+            <span class="toggle-custom"></span>
+            <span>显示气泡对话</span>
+          </label>
+
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-soundfx" checked>
+            <span class="toggle-custom"></span>
+            <span>启用萌音音效</span>
+          </label>
+        </div>
+
+        <div class="theme-select-container">
+          <span class="theme-label-text"><i class="fa-solid fa-palette"></i> 场景背景主题:</span>
+          <div class="theme-buttons">
+            <button class="theme-btn active" data-theme="gradient-pink" style="background: linear-gradient(135deg, #ffd1ff 0%, #fad0c4 100%);" title="甜蜜粉金"></button>
+            <button class="theme-btn" data-theme="dark-purple" style="background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);" title="迷幻夜幕"></button>
+            <button class="theme-btn" data-theme="glass-blur" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);" title="极光粉紫"></button>
+            <button class="theme-btn" data-theme="neon-party" style="background: linear-gradient(135deg, #09090e 0%, #1c0e35 100%);" title="赛博夜猫"></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Site Visitor Stats Card -->
+      <article class="glass-card stats-counter-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-chart-line title-icon"></i> 空间数据统计姬</h2>
+        
+        <div class="stats-counter-grid">
+          <!-- Total PV -->
+          <div class="stat-counter-item">
+            <span class="counter-icon icon-pv"><i class="fa-solid fa-eye"></i></span>
+            <div class="counter-info">
+              <div class="counter-num" id="site-pv-count">
+                <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></span> 次
+              </div>
+              <div class="counter-label">全网累计浏览量 (PV)</div>
+            </div>
+          </div>
+
+          <!-- Total UV -->
+          <div class="stat-counter-item">
+            <span class="counter-icon icon-uv"><i class="fa-solid fa-users"></i></span>
+            <div class="counter-info">
+              <div class="counter-num" id="site-uv-count">
+                <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></span> 人
+              </div>
+              <div class="counter-label">全网访客人数 (UV)</div>
+            </div>
+          </div>
+
+          <!-- Local Launch Count -->
+          <div class="stat-counter-item" id="local-click-badge">
+            <span class="counter-icon icon-local"><i class="fa-solid fa-laptop-code"></i></span>
+            <div class="counter-info">
+              <div class="counter-num"><span id="local-visit-count">1</span> 次</div>
+              <div class="counter-label">本地启动次数 (Local)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deploy-tip">
+          <p><i class="fa-solid fa-circle-info text-pink"></i> <strong>统计姬说明</strong>：在本地运行（file://）时仅累加本地启动数。若将其免费托管上线到互联网，将自动激活并显示全网浏览量（PV）与访客数（UV）的统计喵！</p>
+          <button class="btn btn-secondary btn-sm" id="btn-show-deploy-guide" style="width: 100%; margin-top: 10px; padding: 6px 12px; font-size: 0.8rem;">
+            <i class="fa-brands fa-github"></i> 免费部署上线指南喵
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- Interactive Floating Desktop Pet Component -->
+  <div class="taffy-pet-wrapper" id="taffy-pet-container">
+    
+    <!-- Floating Dialog Bubble -->
+    <div class="taffy-bubble" id="taffy-bubble">
+      <div class="bubble-text" id="bubble-text">主人好！我是你的专属永雏塔菲喵~ 抓起我可以到处飞哦！</div>
+      <div class="bubble-arrow"></div>
+    </div>
+    
+    <!-- Taffy Core Sprite -->
+    <div class="taffy-sprite-container" id="taffy-sprite-container">
+      <img src="微信图片_20260526153813_1206_24.jpg" alt="Yongchu Taffy Desktop Pet" class="taffy-sprite" id="taffy-sprite">
+      <div class="sparkles-container" id="sparkles-container"></div>
+    </div>
+    
+  </div>
+
+  <!-- Video Theater Lightbox Overlay -->
+  <div class="lightbox-overlay" id="video-lightbox">
+    <div class="lightbox-content glass-card">
+      <button class="lightbox-close" id="lightbox-close" title="关闭放映厅"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="theater-main">
+        <div class="video-player-wrapper">
+          <video id="theater-video" class="theater-video" controls loop></video>
+        </div>
+        
+        <div class="theater-sidebar">
+          <h2 id="theater-title">名场面播放</h2>
+          <div class="theater-tags">
+            <span class="tag-badge"><i class="fa-solid fa-sparkles"></i> Yongchu Taffy</span>
+            <span class="tag-badge"><i class="fa-solid fa-clock"></i> 精彩放送</span>
+          </div>
+          <p id="theater-desc">正在为您放映永雏塔菲精彩瞬间喵~</p>
+          
+          <div class="theater-actions">
+            <button class="btn btn-secondary" id="btn-theater-loop"><i class="fa-solid fa-arrows-rotate"></i> 循环播放</button>
+            <button class="btn btn-primary" id="btn-theater-reaction"><i class="fa-solid fa-star"></i> 点赞塔菲</button>
+          </div>
+
+          <div class="theater-interactive-chat">
+            <div class="chat-header"><i class="fa-solid fa-clipboard-list"></i> 弹幕吐槽姬</div>
+            <div class="chat-list" id="theater-chat-list">
+              <div class="chat-item"><span class="chat-user text-pink">雏友9527:</span> 塔菲太可爱了吧！AWSL！</div>
+              <div class="chat-item"><span class="chat-user text-cyan">猫猫头:</span> 关注塔菲喵，关注塔菲谢谢喵！</div>
+              <div class="chat-item"><span class="chat-user text-yellow">永雏太菲:</span> 哈哈哈哈神回！笑死我了</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Click SFX Elements -->
+  <audio id="sfx-feed" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio> <!-- Munching -->
+  <audio id="sfx-pet" src="https://assets.mixkit.co/active_storage/sfx/2205/2205-84.wav" preload="auto"></audio> <!-- Heart sparkle chime -->
+  <audio id="sfx-level" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-84.wav" preload="auto"></audio> <!-- Achievement bell -->
+  <audio id="sfx-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio> <!-- Cute pop -->
+
+  <!-- JavaScript logic -->
+  <script src="app.js"></script>
+</body>
+</html>
