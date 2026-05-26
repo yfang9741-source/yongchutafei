@@ -235,7 +235,26 @@ document.addEventListener('DOMContentLoaded', () => {
     affectionCountEl.textContent = affection;
     const progress = Math.min((affection / 1000) * 100, 100);
     affectionBar.style.width = `${progress}%`;
-    affectionPercentEl.textContent = `${Math.round(progress)}%`;
+    
+    // Check if full affection to activate "Taffy is the Cutest" states!
+    const cutestRibbon = document.getElementById('cutest-ribbon');
+    const isFull = affection >= 1000;
+    
+    if (isFull) {
+      affectionPercentEl.textContent = "100% (满级: 塔菲最可爱)";
+      affectionBar.classList.add('gold-glow');
+      if (cutestRibbon) cutestRibbon.classList.add('active');
+      btnChat.innerHTML = '<i class="fa-solid fa-heart"></i> 告白';
+      btnChat.classList.add('btn-primary');
+      btnChat.classList.remove('btn-info');
+    } else {
+      affectionPercentEl.textContent = `${Math.round(progress)}%`;
+      affectionBar.classList.remove('gold-glow');
+      if (cutestRibbon) cutestRibbon.classList.remove('active');
+      btnChat.innerHTML = '<i class="fa-solid fa-comments"></i> 互动';
+      btnChat.classList.add('btn-info');
+      btnChat.classList.remove('btn-primary');
+    }
     
     // Check rank unlock
     let currentRank = rankMilestones[0].title;
@@ -389,6 +408,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Chat Trigger
   btnChat.addEventListener('click', () => {
     playSFX(sfxClick);
+    
+    // Check if full affection to trigger confession!
+    if (affection >= 1000) {
+      const confessionModal = document.getElementById('confession-modal');
+      if (confessionModal) {
+        confessionModal.classList.add('show');
+        playSFX(sfxLevel);
+        createParticles(30);
+        showBubble("🌸 触发满级隐藏剧情！塔菲要向你告白了喵！快去看看告白信吧！💖");
+      }
+      return;
+    }
     
     addAffection(10);
     
@@ -962,6 +993,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   
+  // Confession Modal Event Listeners
+  const confessionModal = document.getElementById('confession-modal');
+  const confessionClose = document.getElementById('confession-close');
+  const btnConfessionAccept = document.getElementById('btn-confession-accept');
+
+  if (confessionClose) {
+    confessionClose.addEventListener('click', () => {
+      if (confessionModal) confessionModal.classList.remove('show');
+      playSFX(sfxClick);
+    });
+  }
+
+  if (btnConfessionAccept) {
+    btnConfessionAccept.addEventListener('click', () => {
+      if (confessionModal) confessionModal.classList.remove('show');
+      playSFX(sfxLevel);
+      playSFX(sfxPet);
+      
+      // Screen eruption of heart particles!
+      createParticles(60);
+      
+      // Custom Taffy happy dialogue
+      showBubble("🏆 契约成立！我们约定好【塔菲最可爱】啦！以后塔菲会永远永远陪伴着主人喵！比心！💖");
+      
+      // Dynamic Taffy spin bounce
+      taffySprite.classList.add('spin');
+      setTimeout(() => taffySprite.classList.remove('spin'), 650);
+    });
+  }
+
   // Sparkle initial load bounce
   setTimeout(() => {
     taffySpriteContainer.classList.add('floating');

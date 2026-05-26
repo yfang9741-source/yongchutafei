@@ -1581,6 +1581,175 @@ body.dark-mode .deploy-tip {
 }
 
 /* ==========================================================================
+   Full Affection Cutest Features & Confession Letters
+   ========================================================================== */
+.cutest-ribbon {
+  position: absolute;
+  bottom: 110px; /* Sits elegantly above Taffy's head */
+  background: linear-gradient(135deg, #ff4081 0%, #ff80ab 100%);
+  color: white;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  box-shadow: 0 0 12px var(--primary-glow);
+  border: 2px solid white;
+  opacity: 0;
+  transform: translateY(10px) scale(0.8);
+  transition: all var(--transition-slow);
+  z-index: 105;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cutest-ribbon.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* Pulsing neon effect */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px #ff4081, 0 0 5px var(--primary-glow);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px #ff4081, 0 0 12px var(--primary-glow);
+    transform: scale(1.05);
+  }
+}
+
+/* Full Affection glowing progress bar */
+.fill-affection.gold-glow {
+  background: linear-gradient(90deg, #ffd700, #ff4081, #ff80ab);
+  animation: goldShift 3s infinite linear;
+  box-shadow: 0 0 10px #ffd700;
+}
+
+@keyframes goldShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Confession letter screen cover overlay */
+.confession-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 230, 240, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-slow);
+}
+
+.confession-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.confession-card {
+  max-width: 500px;
+  width: 90%;
+  padding: 40px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #ff66a3;
+  box-shadow: 0 15px 45px rgba(255, 102, 163, 0.25);
+  border-radius: var(--radius-lg);
+  transform: scale(0.9);
+  transition: transform var(--transition-slow);
+  position: relative;
+}
+
+body.dark-mode .confession-card {
+  background: rgba(26, 12, 38, 0.9);
+  border: 2px solid #ff4081;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+}
+
+.confession-overlay.show .confession-card {
+  transform: scale(1);
+}
+
+.confession-heart {
+  font-size: 3.5rem;
+  color: #ff3385;
+  margin-bottom: 15px;
+}
+
+.animate-heart {
+  animation: heartbeat 1s infinite ease-in-out;
+}
+
+.confession-card h2 {
+  font-family: var(--font-title);
+  color: #ff3385;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+body.dark-mode .confession-card h2 {
+  color: var(--primary-color);
+  text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.confession-letter {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #4b385c;
+  text-align: left;
+  font-weight: 600;
+}
+
+body.dark-mode .confession-letter {
+  color: #e5def0;
+}
+
+.letter-sign {
+  display: block;
+  text-align: right;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: #ff3385;
+  margin-top: 15px;
+}
+
+body.dark-mode .letter-sign {
+  color: var(--primary-color);
+}
+
+.confession-actions {
+  margin-top: 30px;
+}
+
+.confession-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.confession-close:hover {
+  color: #ff3385;
+}
+
+/* ==========================================================================
    Responsive Adaptability (Media Queries)
    ========================================================================== */
 
